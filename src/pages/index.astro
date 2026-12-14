@@ -1,0 +1,583 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OceanEffects from '../components/OceanEffects.astro';
+import WaveDivider from '../components/WaveDivider.astro';
+import { HERO_SLIDES, HOME_VALUES, MARINE_SPECIES, SITE_META } from '../data/siteContent';
+import { withBase } from '../utils/url';
+
+// Group the 6 marine species into 3 counter-parallax columns (2 cards per column on desktop)
+const speciesColumns = [
+  { speed: '-0.06', offsetClass: '', items: [MARINE_SPECIES[0], MARINE_SPECIES[3]] },
+  { speed: '0.09', offsetClass: 'lg:mt-12', items: [MARINE_SPECIES[1], MARINE_SPECIES[4]] },
+  { speed: '-0.05', offsetClass: 'lg:mt-4', items: [MARINE_SPECIES[2], MARINE_SPECIES[5]] },
+];
+---
+
+<BaseLayout
+  title="TSUNAMI DIVING SCHOOL — École & Club de plongée sous-marine à Bruxelles"
+  description="TSUNAMI DIVING SCHOOL est une école et un club de plongée sous-marine à Bruxelles (A.S.B.L. affiliée LIFRAS, piscine de Neder-Over-Heembeek). Baptême gratuit."
+  currentPath="/"
+>
+  <!-- 1. IMMERSIVE FULL-SCREEN MULTI-PLANE PARALLAX HERO -->
+  <section
+    id="hero-slider"
+    class="relative flex min-h-[100svh] items-center overflow-hidden bg-abyss-950 pt-24 pb-28 text-white"
+  >
+    <!-- Deep Parallax Photo Layer -->
+    <div class="absolute inset-0 overflow-hidden" data-parallax="0.34" data-parallax-scale="1.16">
+      {
+        HERO_SLIDES.map((slide, idx) => (
+          <div
+            data-hero-bg={idx}
+            class:list={[
+              'absolute inset-0 transition-opacity duration-1000 ease-out',
+              idx === 0 ? 'opacity-100 hero-slide-active' : 'opacity-0 pointer-events-none',
+            ]}
+          >
+            <picture>
+              <source media="(max-width: 767px)" srcset={withBase(slide.imageMobile)} />
+              <img
+                src={withBase(slide.image)}
+                alt={slide.title}
+                width="1920"
+                height="1440"
+                fetchpriority={idx === 0 ? 'high' : 'auto'}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                class="hero-slide-img h-full w-full object-cover object-center"
+              />
+            </picture>
+          </div>
+        ))
+      }
+
+      <!-- High-Contrast Deep Ocean Gradient Vignettes & Caustic Water Shimmer -->
+      <div class="absolute inset-0 bg-gradient-to-b from-abyss-950/82 via-abyss-900/52 to-abyss-950/95"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-abyss-950/82 via-abyss-950/25 to-abyss-950/55"></div>
+      <div class="caustic-overlay absolute inset-0"></div>
+    </div>
+
+    <!-- Volumetric Underwater Sunbeams (God-Rays) & Scroll-Reactive Micro-Bubbles -->
+    <OceanEffects density="hero" showRays={true} />
+
+    <!-- Foreground Scroll-Scrubbed Content Container -->
+    <div data-hero-scrub class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <!-- Slide Copy -->
+        <div class="lg:col-span-8">
+          <div class="relative min-h-[250px] sm:min-h-[280px] flex items-center">
+            {
+              HERO_SLIDES.map((slide, idx) => {
+                const HeadingTag = idx === 0 ? 'h1' : 'h2';
+                return (
+                  <div
+                    data-hero-copy={idx}
+                    class:list={[
+                      'transition-all duration-700 ease-out',
+                      idx === 0
+                        ? 'relative opacity-100 translate-y-0 blur-0'
+                        : 'absolute inset-x-0 top-0 opacity-0 translate-y-6 blur-xs pointer-events-none',
+                    ]}
+                  >
+                    <span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-400/12 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300 backdrop-blur-md shadow-lg shadow-abyss-950/25">
+                      <span class="h-1.5 w-1.5 rounded-full bg-coral-500 animate-ping"></span>
+                      {slide.eyebrow}
+                    </span>
+
+                    <HeadingTag class="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl uppercase leading-[1.04] drop-shadow-[0_8px_28px_rgba(0,0,0,0.5)]">
+                      {slide.title}
+                    </HeadingTag>
+
+                    <p class="mt-5 max-w-2xl text-base sm:text-xl text-slate-200/95 leading-relaxed font-normal">
+                      {slide.description}
+                    </p>
+                  </div>
+                );
+              })
+            }
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href={withBase('/contact/#bapteme')}
+              class="btn-shimmer inline-flex items-center gap-2.5 rounded-full bg-coral-500 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-2xl shadow-coral-500/40 transition-all duration-300 hover:bg-coral-400 hover:-translate-y-1 hover:shadow-coral-500/60"
+            >
+              Baptême gratuit
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href={withBase('/club/')}
+              class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-cyan-300/50 hover:bg-white/20 hover:-translate-y-0.5"
+            >
+              Découvrir le club
+            </a>
+          </div>
+
+          <!-- Animated Progress Slide Controls & Pool Location Pill -->
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <div class="flex items-center gap-2.5" role="tablist" aria-label="Diapositives d'accueil">
+              {
+                HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    type="button"
+                    data-hero-dot={idx}
+                    aria-label={`Afficher la diapositive ${idx + 1}: ${slide.title}`}
+                    class:list={[
+                      'relative overflow-hidden flex items-center gap-2 rounded-full px-4 py-2 text-xs font-mono font-bold transition-all cursor-pointer',
+                      idx === 0
+                        ? 'bg-white/15 text-white ring-1 ring-coral-400/60 w-20'
+                        : 'bg-white/8 text-slate-300 hover:bg-white/15 w-12',
+                    ]}
+                  >
+                    <span
+                      data-hero-progress={idx}
+                      class:list={[
+                        'absolute inset-0 bg-gradient-to-r from-coral-600 to-coral-400 opacity-85',
+                        idx === 0 ? 'hero-progress-active' : 'scale-x-0',
+                      ]}
+                    />
+                    <span class="relative z-10">0{idx + 1}</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <span class="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/10 bg-abyss-950/40 px-3.5 py-1.5 text-xs text-slate-200 backdrop-blur-md">
+              <svg class="h-4 w-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              {SITE_META.poolName} • Mercredi 20h15
+            </span>
+          </div>
+        </div>
+
+        <!-- Client's "Baptêmes gratuits" Emblem (images/logoba.png) in 3D Bioluminescent Floating Card -->
+        <div class="lg:col-span-4 flex justify-start lg:justify-end">
+          <a
+            href={withBase('/contact/#bapteme')}
+            data-tilt-card="dark"
+            data-tilt-max="8"
+            aria-label="Réserver un baptême de plongée gratuit"
+            class="group relative inline-flex items-center gap-4 lg:flex-col lg:text-center rounded-3xl border border-cyan-300/25 bg-white/10 p-5 sm:p-7 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.45)] hover:border-coral-400/70"
+          >
+            <div class="float-badge relative z-10 flex h-24 w-24 sm:h-32 sm:w-32 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-2xl ring-4 ring-coral-500/35 transition-transform duration-300 group-hover:scale-105">
+              <img
+                src={withBase('/images/brand/logoba.webp')}
+                alt="Baptêmes gratuits"
+                width="160"
+                height="130"
+                class="h-full w-full object-contain"
+              />
+            </div>
+            <div class="relative z-10">
+              <p class="font-display text-base sm:text-lg font-bold text-white">
+                Envie d'essayer sous l'eau ?
+              </p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-cyan-300 group-hover:text-coral-300 transition-colors">
+                Prendre rendez-vous avec nos moniteurs →
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Cue -->
+    <a
+      href="#valeurs"
+      aria-label="Défiler vers nos valeurs"
+      class="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-cyan-200/80 hover:text-white transition-colors"
+    >
+      <span>Plonger</span>
+      <span class="flex h-8 w-5 items-start justify-center rounded-full border border-cyan-300/40 p-1">
+        <span class="h-2 w-1 rounded-full bg-coral-400 animate-bounce"></span>
+      </span>
+    </a>
+  </section>
+
+  <!-- Multi-Layer Scroll-Linked Parallax Ocean Wave -->
+  <WaveDivider fill="#ffffff" />
+
+  <!-- 2. WELCOME & "NOS VALEURS" SECTION WITH 3D TILT SPOTLIGHT CARDS -->
+  <section id="valeurs" class="relative overflow-hidden bg-gradient-to-b from-white via-foam-50 to-white pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <!-- Ambient soft water glow blobs -->
+    <div class="pointer-events-none absolute top-24 -left-32 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-16 -right-32 h-96 w-96 rounded-full bg-coral-500/8 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading + Iconic Diver Silhouette -->
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <div class="mb-5 flex justify-center">
+          <img
+            src={withBase('/images/brand/plongeur.webp')}
+            alt="Icône plongeur Tsunami Diving School"
+            width="160"
+            height="120"
+            loading="lazy"
+            class="h-14 sm:h-16 w-auto object-contain drop-shadow-[0_6px_14px_rgba(247,142,33,0.28)]"
+          />
+        </div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-ocean-600">
+          École de plongée à Bruxelles
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold tracking-tight text-abyss-900 sm:text-4xl lg:text-5xl">
+          BIENVENUE SUR LE SITE DU TSUNAMI DIVING SCHOOL
+        </h2>
+      </div>
+
+      <!-- Nos Valeurs Intro Card -->
+      <div
+        data-reveal="scale"
+        style="--reveal-delay: 80ms"
+        data-tilt-card
+        data-tilt-max="2.5"
+        class="mx-auto mt-12 max-w-4xl rounded-3xl border border-slate-200/80 bg-white/90 backdrop-blur-sm p-7 sm:p-11 shadow-2xl shadow-ocean-600/8"
+      >
+        <div class="relative z-10">
+          <div class="flex items-center gap-3.5 mb-4">
+            <span class="h-9 w-1.5 rounded-full bg-gradient-to-b from-coral-500 to-ocean-500"></span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-abyss-900">Nos valeurs</h3>
+          </div>
+          <p class="text-base sm:text-lg leading-relaxed text-slate-600">
+            Le Tsunami Diving School (TDS) est une école de plongée qui évolue autour d’un objectif premier :
+            <strong class="font-semibold text-abyss-900">
+              faire de la belle et bonne plongée dans une ambiance décontractée.
+            </strong>
+            Que vous soyez débutant ou déjà formé à la pratique de la plongée, le Tsunami vous propose un encadrement bénévole de qualité grâce à son équipe de moniteurs / instructeurs expérimentés.
+          </p>
+        </div>
+      </div>
+
+      <!-- "Vous trouverez chez nous :" — 3D Bioluminescent Bento Grid -->
+      <div class="mt-16">
+        <p
+          data-reveal
+          class="text-center font-display text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-ocean-600"
+        >
+          Vous trouverez chez nous
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            HOME_VALUES.map((item, idx) => (
+              <article
+                data-reveal
+                style={`--reveal-delay: ${idx * 75}ms`}
+                data-tilt-card
+                data-tilt-max="5"
+                class:list={[
+                  'group rounded-3xl border border-slate-200/85 bg-white p-7 shadow-md shadow-abyss-900/4 hover:border-ocean-500/45 hover:shadow-2xl hover:shadow-ocean-600/12',
+                  idx === 4 ? 'sm:col-span-2 lg:col-span-1' : '',
+                ]}
+              >
+                <div class="relative z-10">
+                  <div class="flex items-center justify-between">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-foam-100 font-display text-sm font-extrabold text-ocean-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-coral-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-coral-500/30">
+                      0{idx + 1}
+                    </span>
+                    <span class="h-1.5 w-10 rounded-full bg-slate-100 transition-all duration-300 group-hover:w-14 group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-coral-500"></span>
+                  </div>
+                  <h4 class="mt-5 font-display text-xl font-bold text-abyss-900">
+                    {item.title}
+                  </h4>
+                  <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+                    {item.text}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+
+          <!-- 6th Bento Slot: Quick Link to L'École & Cursus LIFRAS -->
+          <a
+            href={withBase('/ecole/')}
+            data-reveal
+            style="--reveal-delay: 360ms"
+            data-tilt-card="dark"
+            data-tilt-max="5"
+            class="group flex flex-col justify-between rounded-3xl bg-gradient-to-br from-abyss-950 via-abyss-800 to-ocean-600 p-7 text-white shadow-xl"
+          >
+            <div class="relative z-10">
+              <span class="inline-block rounded-full bg-cyan-400/20 border border-cyan-300/35 px-3 py-1 text-xs font-semibold text-cyan-300">
+                LIFRAS • FEBRAS • CMAS
+              </span>
+              <h4 class="mt-4 font-display text-xl font-bold">
+                Découvrir notre enseignement
+              </h4>
+              <p class="mt-2 text-sm text-slate-200/90 leading-relaxed">
+                Du baptême aux brevets plongeurs et moniteurs : consultez notre approche et les standards officiels.
+              </p>
+            </div>
+            <span class="relative z-10 mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-coral-300 group-hover:text-white transition-colors">
+              Explorer l'école
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2B. FULL-BLEED DEEP-OCEAN PARALLAX PORTAL WINDOW (Client Photo test16.webp + Exact Baptism Callout) -->
+      <div
+        data-reveal="scale"
+        class="relative mt-20 overflow-hidden rounded-[2rem] border border-abyss-800 bg-abyss-950 px-6 py-16 sm:px-14 sm:py-24 text-white shadow-2xl"
+      >
+        <div class="absolute inset-0 overflow-hidden">
+          <img
+            src={withBase('/images/hero/test16.webp')}
+            alt="Moniteurs expérimentés Tsunami Diving School"
+            loading="lazy"
+            data-parallax="0.38"
+            data-parallax-scale="1.22"
+            class="h-[135%] w-full object-cover object-center opacity-50"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-abyss-950/92 via-abyss-900/75 to-abyss-950/65"></div>
+          <div class="caustic-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 rounded-full border border-coral-400/40 bg-coral-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-coral-300 backdrop-blur-sm">
+              <span class="h-1.5 w-1.5 rounded-full bg-coral-400 animate-pulse"></span>
+              Initiation offerte en piscine
+            </span>
+            <h3 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+              Envie de nous essayer ? Nous vous offrons un baptême plongée avec des moniteurs expérimentés.
+            </h3>
+          </div>
+
+          <div class="flex flex-wrap gap-3.5 shrink-0">
+            <a
+              href={withBase('/contact/#bapteme')}
+              class="btn-shimmer inline-flex items-center gap-2.5 rounded-full bg-coral-500 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-xl shadow-coral-500/35 transition hover:bg-coral-400 hover:-translate-y-0.5"
+            >
+              Fixer un rendez-vous
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href={withBase('/inscription/')}
+              class="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+            >
+              Modalités d'inscription
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Inverted Wave Transition Entering the Deep Abyss Section -->
+  <WaveDivider fill="#030b17" flip={true} />
+
+  <!-- 3. UNDERWATER FAUNA COUNTER-PARALLAX GALLERY (3 Columns Moving at Distinct Speeds + 3D Glow + Lightbox) -->
+  <section class="relative overflow-hidden bg-abyss-950 pt-20 pb-28 sm:pt-28 sm:pb-36 text-white">
+    <div class="caustic-overlay absolute inset-0"></div>
+    <OceanEffects density="section" showRays={true} />
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end" data-reveal>
+        <div>
+          <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+            Exploration sous-marine
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+            Rencontres au fil de nos plongées
+          </h2>
+        </div>
+        <a
+          href={withBase('/galerie/')}
+          class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-cyan-300 backdrop-blur-md transition hover:border-coral-500 hover:bg-coral-500 hover:text-white"
+        >
+          Voir les 54 photos de voyage
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- 3 Counter-Parallax Editorial Columns -->
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          speciesColumns.map((col, colIdx) => (
+            <div
+              data-col-parallax={col.speed}
+              class:list={[
+                'flex flex-col gap-6',
+                col.offsetClass,
+                colIdx === 2 ? 'sm:col-span-2 lg:col-span-1 sm:grid sm:grid-cols-2 lg:flex' : '',
+              ]}
+            >
+              {col.items.map((sp) => {
+                const globalIndex = MARINE_SPECIES.indexOf(sp) + 1;
+                return (
+                  <button
+                    type="button"
+                    data-reveal="scale"
+                    data-tilt-card="dark"
+                    data-tilt-max="6"
+                    data-lightbox-group="home-species"
+                    data-lightbox-src={withBase(sp.full)}
+                    data-lightbox-caption={sp.name}
+                    data-lightbox-badge="Faune sous-marine"
+                    class="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/15 bg-abyss-900 text-left shadow-2xl focus:outline-none focus:ring-2 focus:ring-coral-500 cursor-pointer"
+                  >
+                    <img
+                      src={withBase(sp.thumb)}
+                      alt={sp.name}
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-112"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-abyss-950/92 via-abyss-950/20 to-transparent"></div>
+
+                    <div class="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5 sm:p-6">
+                      <div>
+                        <span class="block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                          0{globalIndex} • Vie marine
+                        </span>
+                        <h3 class="mt-1 font-display text-lg sm:text-xl font-bold text-white drop-shadow">
+                          {sp.name}
+                        </h3>
+                      </div>
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-coral-400 group-hover:bg-coral-500">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                        </svg>
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initHomeHero() {
+      const hero = document.getElementById('hero-slider');
+      if (!hero || hero.dataset.bound === 'true') return;
+      hero.dataset.bound = 'true';
+
+      const bgs = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-bg]'));
+      const copies = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-copy]'));
+      const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+      const bars = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-progress]'));
+      if (bgs.length <= 1) return;
+
+      let current = 0;
+      let timer: number | undefined;
+
+      function goToSlide(next: number) {
+        current = (next + bgs.length) % bgs.length;
+        bgs.forEach((el, i) => {
+          const active = i === current;
+          el.classList.toggle('opacity-100', active);
+          el.classList.toggle('hero-slide-active', active);
+          el.classList.toggle('opacity-0', !active);
+          el.classList.toggle('pointer-events-none', !active);
+        });
+        copies.forEach((el, i) => {
+          const active = i === current;
+          if (active) {
+            el.classList.remove(
+              'absolute',
+              'inset-x-0',
+              'top-0',
+              'opacity-0',
+              'translate-y-6',
+              'blur-xs',
+              'pointer-events-none'
+            );
+            el.classList.add('relative', 'opacity-100', 'translate-y-0', 'blur-0');
+          } else {
+            el.classList.add(
+              'absolute',
+              'inset-x-0',
+              'top-0',
+              'opacity-0',
+              'translate-y-6',
+              'blur-xs',
+              'pointer-events-none'
+            );
+            el.classList.remove('relative', 'opacity-100', 'translate-y-0', 'blur-0');
+          }
+        });
+        dots.forEach((btn, i) => {
+          const active = i === current;
+          btn.classList.toggle('bg-white/15', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('ring-1', active);
+          btn.classList.toggle('ring-coral-400/60', active);
+          btn.classList.toggle('w-20', active);
+          btn.classList.toggle('bg-white/8', !active);
+          btn.classList.toggle('text-slate-300', !active);
+          btn.classList.toggle('w-12', !active);
+        });
+        bars.forEach((bar, i) => {
+          bar.classList.remove('hero-progress-active');
+          void bar.offsetWidth; // trigger animation restart
+          if (i === current) {
+            bar.classList.remove('scale-x-0');
+            bar.classList.add('hero-progress-active');
+          } else {
+            bar.classList.add('scale-x-0');
+          }
+        });
+      }
+
+      function startAuto() {
+        window.clearInterval(timer);
+        timer = window.setInterval(() => goToSlide(current + 1), 6500);
+      }
+
+      dots.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          goToSlide(i);
+          startAuto();
+        });
+      });
+
+      let startX = 0;
+      hero.addEventListener(
+        'touchstart',
+        (e) => {
+          startX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+      hero.addEventListener(
+        'touchend',
+        (e) => {
+          const dx = e.changedTouches[0].screenX - startX;
+          if (Math.abs(dx) > 50) {
+            goToSlide(dx < 0 ? current + 1 : current - 1);
+            startAuto();
+          }
+        },
+        { passive: true }
+      );
+
+      startAuto();
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          window.clearInterval(timer);
+        },
+        { once: true }
+      );
+    }
+    initHomeHero();
+    document.addEventListener('astro:after-swap', initHomeHero);
+  </script>
+</BaseLayout>

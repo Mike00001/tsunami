@@ -1,0 +1,17 @@
+{
+  "name": "tsunami-diving-school-demo",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Refonte vitrine Mobile-First & Parallax — Tsunami Diving School (tsunami.be)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "astro": "^5.5.2",
+    "tailwindcss": "^4.0.14"
+  }
+}

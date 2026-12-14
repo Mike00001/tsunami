@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { SITE_META } from '../data/siteContent';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Agenda & Activités — TSUNAMI DIVING SCHOOL Bruxelles"
+  description="Activités à Bruxelles du club et école de plongée Tsunami : entraînements piscine le mercredi à Neder-Over-Heembeek, sorties carrières, Zélande et voyages."
+  currentPath="/agenda/"
+>
+  <PageBanner
+    eyebrow="Agenda • Entraînements, Sorties & Voyages"
+    title="Nos rendez-vous"
+    bannerImage="/images/banners/slide1.webp"
+    subtitle="Retrouvez le calendrier en direct de nos entraînements hebdomadaires en piscine, sorties club et événements."
+  />
+
+  <section class="py-16 sm:py-24 bg-gradient-to-b from-white to-foam-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- 1. ENTRAÎNEMENT HEBDOMADAIRE HIGHLIGHT -->
+      <article
+        data-reveal
+        class="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-9 shadow-lg shadow-abyss-900/5"
+      >
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <span class="inline-flex items-center gap-2 rounded-full bg-ocean-600/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-ocean-600">
+              <span class="h-2 w-2 rounded-full bg-coral-500"></span>
+              Calendrier activités
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-abyss-900">
+              Entraînements Piscine du Mercredi
+            </h2>
+            <p class="text-base leading-relaxed text-slate-600">
+              Les entraînements ont lieu chaque mercredi, encadrés par nos moniteurs, à la piscine de <strong class="font-semibold text-abyss-900">Neder-Over-Heembeek</strong>. La session débute à <strong class="font-semibold text-abyss-900">20h15 précise jusqu'à 21h15</strong>.
+            </p>
+            <p class="text-sm sm:text-base font-medium text-ocean-600">
+              Équipement personnel requis : vous devez vous munir de vos palmes, masque et tuba.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3 rounded-2xl bg-foam-50 p-5 border border-slate-200/70">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-abyss-900 text-coral-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Horaire</p>
+                <p class="font-display text-base font-bold text-abyss-900">Mercredi • 20h15 – 21h15</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ocean-600 text-white">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Lieu</p>
+                <a
+                  href={withBase('/contact/#piscine')}
+                  class="font-display text-sm font-bold text-abyss-900 hover:text-coral-600 underline decoration-slate-300 underline-offset-2"
+                >
+                  {SITE_META.poolAddress}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. GOOGLE CALENDAR 100% RESPONSIVE (Smart Mobile Agenda / Desktop Month Switcher) -->
+      <div
+        data-reveal
+        class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-abyss-900/5"
+      >
+        <div class="flex flex-col gap-3 border-b border-slate-100 bg-abyss-950 px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h3 class="font-display text-base sm:text-lg font-bold">
+              Agenda en direct — Tsunami Diving School
+            </h3>
+          </div>
+
+          <!-- Responsive Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-white/10 p-1 self-start sm:self-auto" role="group" aria-label="Mode d'affichage du calendrier">
+            <button
+              id="cal-btn-agenda"
+              type="button"
+              data-src={SITE_META.googleCalendarAgendaUrl}
+              class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer"
+            >
+              Vue Planning
+            </button>
+            <button
+              id="cal-btn-month"
+              type="button"
+              data-src={SITE_META.googleCalendarMonthUrl}
+              class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer"
+            >
+              Vue Mois
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full bg-white p-2 sm:p-4">
+          <iframe
+            id="tsunami-calendar-frame"
+            title="Calendrier Google Tsunami Diving School"
+            src={SITE_META.googleCalendarMonthUrl}
+            class="w-full h-[520px] sm:h-[640px] rounded-2xl border-0"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- 3. VOYAGES & SORTIES CLUB -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <article
+          data-reveal
+          class="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-9 shadow-sm"
+        >
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-500/15 text-coral-600">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <h2 class="font-display text-2xl font-bold text-abyss-900">Voyages</h2>
+            </div>
+
+            <p class="text-base leading-relaxed text-slate-600">
+              Les voyages du Tsunami sont organisés en fonction de la demande des membres. Nous privilégions des régions offrant une grande diversité marine, des plongées de qualité, un encadrement dédié et la convivialité. Nous évitons donc les grandes usines à plongeurs et les cadences infernales. Et dans la mesure du possible, nous en profitons pour visiter le pays d’accueil.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <a
+              href={withBase('/galerie/')}
+              class="inline-flex items-center gap-2 rounded-xl bg-abyss-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-coral-500"
+            >
+              Voir nos photos de voyage
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <article
+          data-reveal
+          style="--reveal-delay: 100ms"
+          class="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-abyss-900 via-abyss-800 to-ocean-600 p-6 sm:p-9 text-white shadow-xl"
+        >
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-cyan-300">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <h2 class="font-display text-2xl font-bold">Sorties Club</h2>
+            </div>
+
+            <p class="text-base leading-relaxed text-slate-200">
+              Nous organisons régulièrement des plongées dans les <strong class="text-white">carrières belges</strong> ainsi qu'en <strong class="text-white">Zélande</strong>. Ces activités sont organisées à la demande.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/15">
+            <a
+              href={withBase('/contact/')}
+              class="inline-flex items-center gap-2 rounded-xl bg-coral-500 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-coral-400"
+            >
+              Nous rejoindre lors d'une activité →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initAgendaCalendar() {
+      const frame = document.getElementById('tsunami-calendar-frame') as HTMLIFrameElement | null;
+      const btnAgenda = document.getElementById('cal-btn-agenda');
+      const btnMonth = document.getElementById('cal-btn-month');
+      if (!frame || !btnAgenda || !btnMonth || frame.dataset.bound === 'true') return;
+      frame.dataset.bound = 'true';
+
+      function setMode(mode: 'agenda' | 'month') {
+        if (!frame || !btnAgenda || !btnMonth) return;
+        const targetUrl =
+          mode === 'agenda'
+            ? btnAgenda.getAttribute('data-src')
+            : btnMonth.getAttribute('data-src');
+        if (targetUrl && frame.src !== targetUrl) {
+          frame.src = targetUrl;
+        }
+        const activeClasses = ['bg-coral-500', 'text-white', 'shadow'];
+        const idleClasses = ['text-slate-300', 'hover:text-white'];
+        if (mode === 'agenda') {
+          btnAgenda.classList.add(...activeClasses);
+          btnAgenda.classList.remove(...idleClasses);
+          btnMonth.classList.remove(...activeClasses);
+          btnMonth.classList.add(...idleClasses);
+        } else {
+          btnMonth.classList.add(...activeClasses);
+          btnMonth.classList.remove(...idleClasses);
+          btnAgenda.classList.remove(...activeClasses);
+          btnAgenda.classList.add(...idleClasses);
+        }
+      }
+
+      // Mobile-First: default to clean Agenda Planning list on smartphones (< 768px)
+      const isMobile = window.innerWidth < 768;
+      setMode(isMobile ? 'agenda' : 'month');
+
+      btnAgenda.addEventListener('click', () => setMode('agenda'));
+      btnMonth.addEventListener('click', () => setMode('month'));
+    }
+    initAgendaCalendar();
+    document.addEventListener('astro:after-swap', initAgendaCalendar);
+  </script>
+</BaseLayout>

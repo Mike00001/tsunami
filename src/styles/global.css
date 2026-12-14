@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --color-abyss-950: #030b17;
+  --color-abyss-900: #071526;
+  --color-abyss-800: #0c2340;
+  --color-abyss-700: #12345c;
+  --color-ocean-600: #0e5a8a;
+  --color-ocean-500: #1479b8;
+  --color-cyan-400: #38bdf8;
+  --color-coral-500: #f78e21;
+  --color-coral-600: #e0780c;
+  --color-coral-400: #ffa64c;
+  --color-foam-50: #f4f9fd;
+  --color-foam-100: #e6f1fa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* =========================================================
+   1. VOLUMETRIC UNDERWATER SUNBEAMS (GOD-RAYS) & CAUSTICS
+   ========================================================= */
+@keyframes causticDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1.06) rotate(0deg);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.14) rotate(2deg);
+    opacity: 0.54;
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1.06) rotate(0deg);
+    opacity: 0.34;
+  }
+}
+
+@keyframes raySway1 {
+  0%, 100% {
+    transform: rotate(-18deg) translate3d(-4%, 0, 0) scaleX(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: rotate(-12deg) translate3d(5%, 0, 0) scaleX(1.22);
+    opacity: 0.55;
+  }
+}
+
+@keyframes raySway2 {
+  0%, 100% {
+    transform: rotate(-14deg) translate3d(4%, 0, 0) scaleX(1.1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: rotate(-20deg) translate3d(-6%, 0, 0) scaleX(0.92);
+    opacity: 0.46;
+  }
+}
+
+@keyframes raySway3 {
+  0%, 100% {
+    transform: rotate(-10deg) translate3d(0%, 0, 0) scaleX(0.95);
+    opacity: 0.18;
+  }
+  50% {
+    transform: rotate(-16deg) translate3d(7%, 0, 0) scaleX(1.18);
+    opacity: 0.38;
+  }
+}
+
+.god-rays-wrapper {
+  mix-blend-mode: screen;
+}
+
+.god-ray {
+  position: absolute;
+  top: -35%;
+  height: 165%;
+  transform-origin: top center;
+  filter: blur(26px);
+  will-change: transform, opacity;
+}
+
+.god-ray-1 {
+  left: 8%;
+  width: 24%;
+  background: linear-gradient(
+    180deg,
+    rgba(125, 211, 252, 0.52) 0%,
+    rgba(56, 189, 248, 0.18) 48%,
+    transparent 88%
+  );
+  animation: raySway1 11s ease-in-out infinite;
+}
+
+.god-ray-2 {
+  left: 42%;
+  width: 30%;
+  background: linear-gradient(
+    180deg,
+    rgba(186, 230, 253, 0.42) 0%,
+    rgba(20, 121, 184, 0.16) 52%,
+    transparent 90%
+  );
+  animation: raySway2 15s ease-in-out infinite;
+}
+
+.god-ray-3 {
+  right: 6%;
+  width: 20%;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.38) 0%,
+    rgba(247, 142, 33, 0.08) 55%,
+    transparent 86%
+  );
+  animation: raySway3 13s ease-in-out infinite;
+}
+
+.caustic-overlay {
+  background-image:
+    radial-gradient(ellipse 60% 42% at 22% 18%, rgba(56, 189, 248, 0.34), transparent 70%),
+    radial-gradient(ellipse 52% 38% at 78% 28%, rgba(20, 121, 184, 0.30), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 50% 85%, rgba(247, 142, 33, 0.13), transparent 70%);
+  animation: causticDrift 12s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   2. HERO KEN BURNS, FLOATING BADGE & PROGRESS BAR
+   ========================================================= */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.float-badge {
+  animation: subtleFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-slide-active .hero-slide-img {
+  animation: kenBurns 7.5s ease-out forwards;
+}
+
+.hero-progress-active {
+  transform-origin: left center;
+  animation: progressFill 6.5s linear forwards;
+}
+
+/* Shimmer sweep on primary CTA buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-shimmer:hover::after {
+  left: 145%;
+}
+
+/* =========================================================
+   3. 3D PERSPECTIVE TILT & BIOLUMINESCENT SPOTLIGHT CARDS
+   ========================================================= */
+[data-tilt-card] {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-opacity: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+[data-tilt-card]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--glow-x) var(--glow-y),
+    rgba(56, 189, 248, 0.14),
+    rgba(247, 142, 33, 0.06) 40%,
+    transparent 72%
+  );
+  opacity: var(--glow-opacity);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-tilt-card="dark"]::before {
+  background: radial-gradient(
+    460px circle at var(--glow-x) var(--glow-y),
+    rgba(56, 189, 248, 0.24),
+    rgba(247, 142, 33, 0.12) 42%,
+    transparent 75%
+  );
+}
+
+/* =========================================================
+   4. OPTICAL SCROLL REVEAL & PARALLAX LAYERS
+   ========================================================= */
+html.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, 36px, 0);
+}
+
+html.reveal-ready [data-reveal="scale"]:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, 24px, 0) scale(0.93);
+}
+
+html.reveal-ready [data-reveal="left"]:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(-36px, 16px, 0);
+}
+
+html.reveal-ready [data-reveal="right"]:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(36px, 16px, 0);
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-parallax],
+[data-col-parallax],
+[data-hero-scrub],
+[data-wave-speed] {
+  will-change: transform;
+}
+
+/* Hide scrollbar for horizontal filter pills on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .caustic-overlay,
+  .god-ray,
+  .float-badge,
+  .hero-slide-active .hero-slide-img,
+  .hero-progress-active {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { LIFRAS_DIVER_DOCS, LIFRAS_INSTRUCTOR_DOCS, SITE_META } from '../data/siteContent';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="L'École & Formations LIFRAS — TSUNAMI DIVING SCHOOL Bruxelles"
+  description="Découvrez l'enseignement de la plongée sous-marine au Tsunami Diving School à Bruxelles : cursus et standards officiels LIFRAS du plongeur 1 étoile au moniteur."
+  currentPath="/ecole/"
+>
+  <PageBanner
+    eyebrow="L'École • Formation & Standards LIFRAS"
+    title="Notre enseignement"
+    bannerImage="/images/banners/slide3.webp"
+    subtitle="Une formation structurée, progressive et conviviale dans le respect des standards pédagogiques et du code d’éthique de la LIFRAS."
+  />
+
+  <!-- 1. FACTUAL TEACHING PRESENTATION (Clean replacement of the two Lorem Ipsum blocks) -->
+  <section class="py-16 sm:py-24 bg-gradient-to-b from-white to-foam-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <article
+          data-reveal="left"
+          data-tilt-card
+          data-tilt-max="3.5"
+          class="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-md space-y-4"
+        >
+          <div class="flex items-center gap-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-foam-100 font-display text-sm font-extrabold text-ocean-600">
+              01
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-abyss-900">
+              Un cursus reconnu affilié à la LIFRAS
+            </h2>
+          </div>
+          <p class="text-base leading-relaxed text-slate-600">
+            Affiliée à la <strong class="font-semibold text-abyss-900">LIFRAS</strong> (Ligue Francophone de Recherche et d'Activités Sous-Marines), et à travers elle à la <strong class="font-semibold text-abyss-900">FEBRAS</strong> ainsi qu'à la <strong class="font-semibold text-abyss-900">CMAS</strong>, la Tsunami Diving School garantit le respect des règles de l'enseignement et du code d’éthique fédéral.
+          </p>
+          <p class="text-base leading-relaxed text-slate-600">
+            Accessible dès l’âge de <strong class="font-semibold text-abyss-900">14 ans</strong> (sous réserve d'un accord médical), notre école accueille aussi bien les débutants souhaitant découvrir la plongée lors d'un baptême gratuit que les plongeurs désireux d'évoluer et de se perfectionner dans leurs brevets, chacun à son rythme et selon ses capacités.
+          </p>
+        </article>
+
+        <article
+          data-reveal="right"
+          style="--reveal-delay: 100ms"
+          data-tilt-card
+          data-tilt-max="3.5"
+          class="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-md space-y-4"
+        >
+          <div class="flex items-center gap-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-500/15 font-display text-sm font-extrabold text-coral-600">
+              02
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-abyss-900">
+              De la piscine au milieu naturel
+            </h2>
+          </div>
+          <p class="text-base leading-relaxed text-slate-600">
+            Les entraînements pratiques et les cours théoriques sont dispensés chaque mercredi soir à la piscine de <strong class="font-semibold text-abyss-900">Neder-Over-Heembeek</strong> par notre équipe bénévole expérimentée (1 moniteur national, 3 moniteurs fédéraux, 1 moniteur club et 1 assistant moniteur).
+          </p>
+          <p class="text-base leading-relaxed text-slate-600">
+            Pour accompagner votre progression technique en toute sécurité, l’apprentissage en piscine est régulièrement complété par des séances en fosse à <strong class="font-semibold text-abyss-900">Nemo 33</strong>, des sorties dans les carrières belges et en Zélande, ainsi que des voyages en mers chaudes.
+          </p>
+        </article>
+      </div>
+
+      <!-- 2. STANDARDS PDF LIFRAS (All 7 Client PDFs) -->
+      <div class="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- Brevets Plongeurs -->
+        <div
+          data-reveal
+          class="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-9 shadow-sm"
+        >
+          <div class="flex items-center justify-between border-b border-slate-100 pb-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-ocean-600">
+                Cursus Plongeurs
+              </p>
+              <h3 class="mt-1 font-display text-2xl font-bold text-abyss-900">
+                Brevets Plongeurs
+              </h3>
+            </div>
+            <span class="rounded-full bg-foam-100 px-3 py-1 text-xs font-semibold text-ocean-600">
+              4 standards PDF
+            </span>
+          </div>
+
+          <ul class="mt-5 space-y-3">
+            {
+              LIFRAS_DIVER_DOCS.map((doc) => (
+                <li>
+                  <a
+                    href={withBase(doc.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between rounded-2xl border border-slate-200/75 bg-foam-50/50 p-4 transition-all duration-200 hover:border-ocean-500 hover:bg-white hover:shadow-md"
+                  >
+                    <div class="flex items-center gap-3.5">
+                      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-abyss-900 font-display text-sm font-bold text-amber-300 transition-colors group-hover:bg-coral-500 group-hover:text-white">
+                        {doc.badge}
+                      </span>
+                      <div>
+                        <span class="font-display text-base font-bold text-abyss-900 group-hover:text-ocean-600 transition-colors">
+                          {doc.title}
+                        </span>
+                        <span class="block text-xs text-slate-500">
+                          Standard officiel LIFRAS (PDF)
+                        </span>
+                      </div>
+                    </div>
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-slate-500 shadow-xs transition-colors group-hover:bg-coral-500 group-hover:text-white">
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Brevets Moniteurs -->
+        <div
+          data-reveal
+          style="--reveal-delay: 100ms"
+          class="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-9 shadow-sm flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-coral-600">
+                  Cursus Encadrement
+                </p>
+                <h3 class="mt-1 font-display text-2xl font-bold text-abyss-900">
+                  Brevets Moniteurs
+                </h3>
+              </div>
+              <span class="rounded-full bg-coral-500/10 px-3 py-1 text-xs font-semibold text-coral-600">
+                3 standards PDF
+              </span>
+            </div>
+
+            <ul class="mt-5 space-y-3">
+              {
+                LIFRAS_INSTRUCTOR_DOCS.map((doc) => (
+                  <li>
+                    <a
+                      href={withBase(doc.file)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group flex items-center justify-between rounded-2xl border border-slate-200/75 bg-foam-50/50 p-4 transition-all duration-200 hover:border-coral-500 hover:bg-white hover:shadow-md"
+                    >
+                      <div class="flex items-center gap-3.5">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ocean-600 font-display text-sm font-bold text-white transition-colors group-hover:bg-coral-500">
+                          {doc.badge}
+                        </span>
+                        <div>
+                          <span class="font-display text-base font-bold text-abyss-900 group-hover:text-coral-600 transition-colors">
+                            {doc.title}
+                          </span>
+                          <span class="block text-xs text-slate-500">
+                            Standard officiel LIFRAS (PDF)
+                          </span>
+                        </div>
+                      </div>
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-slate-500 shadow-xs transition-colors group-hover:bg-coral-500 group-hover:text-white">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- CTA towards Free Trial / Registration -->
+          <div class="mt-6 rounded-2xl bg-abyss-900 p-5 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-display text-base font-bold">Prêt à démarrer votre formation ?</p>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Essayez gratuitement lors d'un baptême ou rejoignez le club ({SITE_META.poolSchedule}).
+              </p>
+            </div>
+            <a
+              href={withBase('/inscription/')}
+              class="shrink-0 rounded-xl bg-coral-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-coral-400"
+            >
+              S'inscrire →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

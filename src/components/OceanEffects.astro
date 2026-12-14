@@ -1,0 +1,26 @@
+---
+interface Props {
+  density?: 'hero' | 'banner' | 'section';
+  showRays?: boolean;
+}
+
+const { density = 'hero', showRays = true } = Astro.props;
+const count = density === 'hero' ? 42 : density === 'banner' ? 24 : 30;
+---
+
+<div class="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+  {
+    showRays && (
+      <div class="god-rays-wrapper absolute inset-0 overflow-hidden">
+        <div class="god-ray god-ray-1"></div>
+        <div class="god-ray god-ray-2"></div>
+        <div class="god-ray god-ray-3"></div>
+      </div>
+    )
+  }
+  <canvas
+    data-bubbles-canvas
+    data-bubbles-count={count}
+    class="absolute inset-0 h-full w-full opacity-80"
+  ></canvas>
+</div>

@@ -1,0 +1,79 @@
+---
+import OceanEffects from './OceanEffects.astro';
+import WaveDivider from './WaveDivider.astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  bannerImage: string;
+  subtitle?: string;
+  waveFill?: string;
+}
+
+const { title, eyebrow, bannerImage, subtitle, waveFill = '#ffffff' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-abyss-950 pt-28 pb-24 sm:pt-36 sm:pb-32 text-white">
+  <!-- Panoramic Parallax Underwater Photo Window -->
+  <div class="absolute inset-0 overflow-hidden">
+    <img
+      src={withBase(bannerImage)}
+      alt=""
+      aria-hidden="true"
+      data-parallax="0.32"
+      data-parallax-scale="1.18"
+      class="h-[135%] w-full object-cover object-center opacity-55"
+    />
+    <!-- Deep Ocean Multi-stop Gradient Vignettes -->
+    <div class="absolute inset-0 bg-gradient-to-b from-abyss-950/88 via-abyss-900/48 to-abyss-950/95"></div>
+    <div class="caustic-overlay absolute inset-0"></div>
+  </div>
+
+  <!-- Volumetric Sunbeams & Scroll-Reactive Scuba Micro-Bubbles -->
+  <OceanEffects density="banner" showRays={true} />
+
+  <div data-hero-scrub class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+    <p
+      data-reveal
+      class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/12 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 backdrop-blur-md shadow-lg shadow-abyss-950/30"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-coral-500 animate-pulse"></span>
+      {eyebrow}
+    </p>
+
+    <h1
+      data-reveal
+      style="--reveal-delay: 80ms"
+      class="mt-5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
+    >
+      {title}
+    </h1>
+
+    {
+      subtitle && (
+        <p
+          data-reveal
+          style="--reveal-delay: 140ms"
+          class="mx-auto mt-4 max-w-2xl text-sm sm:text-lg text-slate-200/95 leading-relaxed"
+        >
+          {subtitle}
+        </p>
+      )
+    }
+
+    <!-- Client's Iconic Diver Emblem Divider (images/plogeur.png) -->
+    <div data-reveal style="--reveal-delay: 200ms" class="mt-7 flex justify-center">
+      <img
+        src={withBase('/images/brand/plongeur.webp')}
+        alt="Emblème plongeur Tsunami Diving School"
+        width="160"
+        height="120"
+        class="h-12 sm:h-14 w-auto object-contain drop-shadow-[0_6px_18px_rgba(247,142,33,0.45)]"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Multi-Layer Scroll-Reactive Parallax Wave Carving into Content -->
+<WaveDivider fill={waveFill} />

@@ -1,0 +1,530 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { withBase } from '../utils/url';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+}
+
+const { title, description, currentPath } = Astro.props;
+const canonicalURL = new URL(withBase(currentPath), Astro.site);
+const ogImageURL = new URL(withBase('/images/hero/test14.webp'), Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_BE" />
+    <meta property="og:site_name" content="Tsunami Diving School" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <!-- Google Fonts over HTTPS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-coral-500 selection:text-white">
+    <Header currentPath={currentPath} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <Lightbox />
+
+    <script>
+      let cleanupPage: (() => void) | null = null;
+
+      function initTsunamiUI() {
+        if (cleanupPage) {
+          cleanupPage();
+          cleanupPage = null;
+        }
+
+        const ac = new AbortController();
+        const { signal } = ac;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Mobile Navigation Drawer
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-menu-drawer');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+        let menuOpen = false;
+
+        function setMenuState(open: boolean) {
+          menuOpen = open;
+          if (!drawer || !menuBtn) return;
+          menuBtn.setAttribute('aria-expanded', String(open));
+          drawer.setAttribute('aria-hidden', String(!open));
+          if (open) {
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            iconOpen?.classList.add('hidden');
+            iconClose?.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+          } else {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            iconOpen?.classList.remove('hidden');
+            iconClose?.classList.add('hidden');
+            document.body.style.overflow = '';
+          }
+        }
+
+        menuBtn?.addEventListener('click', () => setMenuState(!menuOpen), { signal });
+        document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+          link.addEventListener('click', () => setMenuState(false), { signal });
+        });
+
+        // 2. Optical Scroll Reveal Observer
+        const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        let revealObserver: IntersectionObserver | null = null;
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-revealed'));
+        } else {
+          document.documentElement.classList.add('reveal-ready');
+          const vhNow = window.innerHeight;
+          revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  revealObserver?.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+          );
+          revealEls.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < vhNow * 0.92 && r.bottom > 0) {
+              el.classList.add('is-revealed');
+            } else {
+              revealObserver?.observe(el);
+            }
+          });
+        }
+
+        // 3. 60fps Multi-Plane Scroll Parallax, Wave Drift & Hero Depth Scrubbing
+        const header = document.getElementById('site-header');
+        const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+        const colParallaxEls = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-col-parallax]')
+        );
+        const heroScrubEls = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-hero-scrub]')
+        );
+        const wavePaths = Array.from(
+          document.querySelectorAll<SVGPathElement>('[data-wave-speed]')
+        );
+
+        let lastScrollY = window.scrollY;
+        let scrollBoost = 0; // feeds upward rush into underwater micro-bubbles!
+        let ticking = false;
+
+        function updateOnScroll() {
+          ticking = false;
+          const scrollY = window.scrollY;
+          const dy = scrollY - lastScrollY;
+          lastScrollY = scrollY;
+
+          // Feed scroll velocity into underwater bubble physics
+          if (Math.abs(dy) > 0.5) {
+            scrollBoost = Math.max(-8, Math.min(18, scrollBoost + dy * 0.14));
+          }
+
+          // Header glass elevation
+          if (header) {
+            if (scrollY > 24) {
+              header.classList.add('bg-abyss-950/92', 'shadow-xl', 'shadow-abyss-950/50');
+              header.classList.remove('bg-abyss-950/70');
+            } else {
+              header.classList.remove('bg-abyss-950/92', 'shadow-xl', 'shadow-abyss-950/50');
+              header.classList.add('bg-abyss-950/70');
+            }
+          }
+
+          if (reducedMotion) return;
+
+          const vh = window.innerHeight;
+          const isDesktop = window.innerWidth >= 1024;
+
+          // Hero foreground scroll-scrubbing (depth sink & subtle fade as user dives down)
+          for (const el of heroScrubEls) {
+            if (scrollY < vh * 1.1) {
+              const y = scrollY * 0.26;
+              const op = Math.max(0.15, 1 - scrollY / (vh * 0.85));
+              el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+              el.style.opacity = op.toFixed(3);
+            }
+          }
+
+          // Background & Window Image Parallax
+          for (const el of parallaxEls) {
+            const speed = parseFloat(el.dataset.parallax || '0.24');
+            const baseScale = parseFloat(el.dataset.parallaxScale || '1.16');
+            const parent = el.parentElement || el;
+            const rect = parent.getBoundingClientRect();
+            if (rect.bottom >= -200 && rect.top <= vh + 200) {
+              const centerOffset = rect.top + rect.height * 0.5 - vh * 0.5;
+              const y = -centerOffset * speed;
+              const dynamicZoom = baseScale + Math.max(0, -rect.top * 0.00015);
+              el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${Math.min(
+                baseScale + 0.12,
+                dynamicZoom
+              ).toFixed(3)})`;
+            }
+          }
+
+          // Editorial Column Counter-Parallax on Desktop
+          for (const col of colParallaxEls) {
+            if (!isDesktop) {
+              col.style.transform = '';
+              continue;
+            }
+            const speed = parseFloat(col.dataset.colParallax || '0.08');
+            const rect = col.getBoundingClientRect();
+            if (rect.bottom >= -200 && rect.top <= vh + 200) {
+              const centerOffset = rect.top + rect.height * 0.5 - vh * 0.5;
+              const y = centerOffset * speed;
+              col.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+            }
+          }
+
+          // Multi-Layer SVG Ocean Wave Horizontal Drift
+          for (const path of wavePaths) {
+            const speed = parseFloat(path.dataset.waveSpeed || '0.05');
+            const shift = Math.max(-55, Math.min(55, (scrollY - 250) * speed));
+            path.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+          }
+        }
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(updateOnScroll);
+            }
+          },
+          { passive: true, signal }
+        );
+        updateOnScroll();
+
+        // 4. 3D Perspective Tilt + Bioluminescent Cursor Spotlight on Cards
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+        if (finePointer && !reducedMotion) {
+          document.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((card) => {
+            const maxTilt = parseFloat(card.dataset.tiltMax || '4.5');
+            card.addEventListener(
+              'pointermove',
+              (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const px = x / rect.width - 0.5;
+                const py = y / rect.height - 0.5;
+                const rotX = (-py * maxTilt).toFixed(2);
+                const rotY = (px * maxTilt).toFixed(2);
+
+                card.style.setProperty('--glow-x', `${x.toFixed(0)}px`);
+                card.style.setProperty('--glow-y', `${y.toFixed(0)}px`);
+                card.style.setProperty('--glow-opacity', '1');
+                card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translate3d(0, -4px, 0)`;
+              },
+              { signal }
+            );
+            card.addEventListener(
+              'pointerleave',
+              () => {
+                card.style.setProperty('--glow-opacity', '0');
+                card.style.transform = '';
+              },
+              { signal }
+            );
+          });
+        }
+
+        // 5. Scroll-Reactive Underwater Scuba Micro-Bubbles Canvas Engine (Viewport-Gated 60fps)
+        const canvases = Array.from(
+          document.querySelectorAll<HTMLCanvasElement>('[data-bubbles-canvas]')
+        );
+        let bubbleRaf = 0;
+        let canvasObserver: IntersectionObserver | null = null;
+
+        if (!reducedMotion && canvases.length > 0) {
+          interface Bubble {
+            x: number;
+            y: number;
+            r: number;
+            vy: number;
+            phase: number;
+            amp: number;
+            alpha: number;
+          }
+          interface CanvasState {
+            canvas: HTMLCanvasElement;
+            ctx: CanvasRenderingContext2D;
+            w: number;
+            h: number;
+            visible: boolean;
+            bubbles: Bubble[];
+          }
+
+          const states: CanvasState[] = [];
+
+          const resizeState = (st: CanvasState) => {
+            const rect = st.canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            st.w = Math.max(1, rect.width);
+            st.h = Math.max(1, rect.height);
+            st.canvas.width = Math.round(st.w * dpr);
+            st.canvas.height = Math.round(st.h * dpr);
+            st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+
+          for (const c of canvases) {
+            const ctx = c.getContext('2d');
+            if (!ctx) continue;
+            const count = parseInt(c.dataset.bubblesCount || '32', 10);
+            const st: CanvasState = {
+              canvas: c,
+              ctx,
+              w: 1,
+              h: 1,
+              visible: true,
+              bubbles: [],
+            };
+            resizeState(st);
+            for (let i = 0; i < count; i++) {
+              const r = 1.0 + Math.random() * 3.4;
+              st.bubbles.push({
+                x: Math.random() * st.w,
+                y: Math.random() * st.h,
+                r,
+                vy: 0.25 + r * 0.16 + Math.random() * 0.25,
+                phase: Math.random() * Math.PI * 2,
+                amp: 0.25 + Math.random() * 0.55,
+                alpha: 0.12 + Math.random() * 0.34,
+              });
+            }
+            states.push(st);
+          }
+
+          if ('IntersectionObserver' in window) {
+            canvasObserver = new IntersectionObserver((entries) => {
+              for (const entry of entries) {
+                const st = states.find((s) => s.canvas === entry.target);
+                if (st) st.visible = entry.isIntersecting;
+              }
+            });
+            states.forEach((s) => canvasObserver?.observe(s.canvas));
+          }
+
+          window.addEventListener(
+            'resize',
+            () => states.forEach(resizeState),
+            { passive: true, signal }
+          );
+
+          const tickBubbles = () => {
+            scrollBoost *= 0.91;
+            if (Math.abs(scrollBoost) < 0.02) scrollBoost = 0;
+
+            for (const st of states) {
+              if (!st.visible) continue;
+              const { ctx, w, h, bubbles } = st;
+              ctx.clearRect(0, 0, w, h);
+
+              for (const b of bubbles) {
+                b.phase += 0.022;
+                b.x += Math.sin(b.phase) * b.amp;
+                b.y -= b.vy + scrollBoost * (0.18 + b.r * 0.08);
+
+                if (b.y < -10) {
+                  b.y = h + 10;
+                  b.x = Math.random() * w;
+                } else if (b.y > h + 12) {
+                  b.y = -8;
+                  b.x = Math.random() * w;
+                }
+
+                // Soft bubble body
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(186, 230, 253, ${b.alpha.toFixed(3)})`;
+                ctx.fill();
+
+                // Tiny specular water-light highlight on larger bubbles
+                if (b.r > 2.1) {
+                  ctx.beginPath();
+                  ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.28, 0, Math.PI * 2);
+                  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.75, b.alpha * 1.7).toFixed(3)})`;
+                  ctx.fill();
+                }
+              }
+            }
+            bubbleRaf = window.requestAnimationFrame(tickBubbles);
+          };
+
+          bubbleRaf = window.requestAnimationFrame(tickBubbles);
+        }
+
+        // 6. Accessible Touch & Keyboard Lightbox
+        const lb = document.getElementById('tsunami-lightbox');
+        const lbImg = document.getElementById('lb-image') as HTMLImageElement | null;
+        const lbCap = document.getElementById('lb-caption');
+        const lbBadge = document.getElementById('lb-badge');
+        const lbCounter = document.getElementById('lb-counter');
+        const lbClose = document.getElementById('lb-close');
+        const lbPrev = document.getElementById('lb-prev');
+        const lbNext = document.getElementById('lb-next');
+
+        let activeTriggers: HTMLElement[] = [];
+        let activeIdx = 0;
+
+        function getVisibleTriggers(group: string): HTMLElement[] {
+          return Array.from(
+            document.querySelectorAll<HTMLElement>(`[data-lightbox-group="${group}"]`)
+          ).filter((el) => !el.closest('[hidden]') && !el.closest('.hidden'));
+        }
+
+        function renderLightboxSlide(index: number) {
+          if (!lbImg || activeTriggers.length === 0) return;
+          activeIdx = (index + activeTriggers.length) % activeTriggers.length;
+          const item = activeTriggers[activeIdx];
+          const src = item.dataset.lightboxSrc || '';
+          const caption = item.dataset.lightboxCaption || '';
+          const badge = item.dataset.lightboxBadge || 'Galerie';
+
+          lbImg.style.opacity = '0.35';
+          lbImg.src = src;
+          lbImg.alt = caption;
+          lbImg.onload = () => {
+            lbImg.style.opacity = '1';
+          };
+          if (lbCap) lbCap.textContent = caption;
+          if (lbBadge) lbBadge.textContent = badge;
+          if (lbCounter) lbCounter.textContent = `${activeIdx + 1} / ${activeTriggers.length}`;
+
+          const nextItem = activeTriggers[(activeIdx + 1) % activeTriggers.length];
+          if (nextItem?.dataset.lightboxSrc) {
+            const pre = new Image();
+            pre.src = nextItem.dataset.lightboxSrc;
+          }
+        }
+
+        function openLightbox(trigger: HTMLElement) {
+          if (!lb) return;
+          const group = trigger.dataset.lightboxGroup || 'default';
+          activeTriggers = getVisibleTriggers(group);
+          const idx = activeTriggers.indexOf(trigger);
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          renderLightboxSlide(idx >= 0 ? idx : 0);
+        }
+
+        function closeLightbox() {
+          if (!lb) return;
+          lb.classList.add('hidden');
+          lb.classList.remove('flex');
+          if (!menuOpen) document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((el) => {
+          el.addEventListener(
+            'click',
+            (e) => {
+              e.preventDefault();
+              openLightbox(el);
+            },
+            { signal }
+          );
+        });
+
+        lbClose?.addEventListener('click', closeLightbox, { signal });
+        lbPrev?.addEventListener('click', () => renderLightboxSlide(activeIdx - 1), { signal });
+        lbNext?.addEventListener('click', () => renderLightboxSlide(activeIdx + 1), { signal });
+        lb?.addEventListener(
+          'click',
+          (e) => {
+            if (e.target === lb) closeLightbox();
+          },
+          { signal }
+        );
+
+        let touchStartX = 0;
+        lb?.addEventListener(
+          'touchstart',
+          (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+          },
+          { passive: true, signal }
+        );
+        lb?.addEventListener(
+          'touchend',
+          (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 45) {
+              renderLightboxSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+            }
+          },
+          { passive: true, signal }
+        );
+
+        window.addEventListener(
+          'keydown',
+          (e) => {
+            const lbVisible = lb && !lb.classList.contains('hidden');
+            if (e.key === 'Escape') {
+              if (lbVisible) closeLightbox();
+              else if (menuOpen) setMenuState(false);
+            } else if (lbVisible && e.key === 'ArrowRight') {
+              renderLightboxSlide(activeIdx + 1);
+            } else if (lbVisible && e.key === 'ArrowLeft') {
+              renderLightboxSlide(activeIdx - 1);
+            }
+          },
+          { signal }
+        );
+
+        cleanupPage = () => {
+          ac.abort();
+          revealObserver?.disconnect();
+          canvasObserver?.disconnect();
+          if (bubbleRaf) window.cancelAnimationFrame(bubbleRaf);
+          document.body.style.overflow = '';
+        };
+      }
+
+      initTsunamiUI();
+      document.addEventListener('astro:after-swap', initTsunamiUI);
+    </script>
+  </body>
+</html>
