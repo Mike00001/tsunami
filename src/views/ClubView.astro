@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { I18N, SITE_META } from '../data/siteContent';
+import { localePath, withBase, type Locale } from '../utils/url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const c = I18N[lang].club;
+---
+
+<BaseLayout title={c.metaTitle} description={c.metaDesc} canonicalRoute="/club/" lang={lang}>
+  <PageBanner
+    eyebrow={c.eyebrow}
+    title={c.title}
+    bannerImage="/images/banners/slide4.webp"
+    subtitle={c.subtitle}
+  />
+
+  <section class="py-16 sm:py-24 bg-gradient-to-b from-white to-foam-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        data-reveal
+        class="mb-14 grid grid-cols-2 gap-4 sm:grid-cols-4 rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-7 shadow-lg shadow-abyss-900/5"
+      >
+        {
+          c.stats.map((st, i) => (
+            <div
+              class:list={[
+                'pr-3',
+                i === 0 ? 'border-r border-slate-100' : '',
+                i === 1 ? 'sm:border-r border-slate-100' : '',
+                i === 2 ? 'border-r border-slate-100 pt-3 sm:pt-0 border-t sm:border-t-0' : '',
+                i === 3 ? 'pt-3 sm:pt-0 border-t sm:border-t-0' : '',
+              ]}
+            >
+              <p
+                class:list={[
+                  'font-display text-2xl sm:text-3xl font-extrabold',
+                  i === 1 ? 'text-ocean-600' : i === 2 ? 'text-coral-500' : 'text-abyss-900',
+                ]}
+              >
+                {st.value}
+              </p>
+              <p class="mt-0.5 text-xs sm:text-sm text-slate-500">{st.label}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <article
+          data-reveal="left"
+          data-tilt-card
+          data-tilt-max="3"
+          class="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-md space-y-5"
+        >
+          <div class="relative z-10 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="h-8 w-1.5 rounded-full bg-coral-500"></span>
+              <h2 class="font-display text-2xl font-bold text-abyss-900">{c.historyTitle}</h2>
+            </div>
+
+            <div class="space-y-4 text-base leading-relaxed text-slate-600">
+              {c.historyParagraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <article
+            data-reveal="right"
+            style="--reveal-delay: 100ms"
+            data-tilt-card
+            data-tilt-max="4"
+            class="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-md space-y-4"
+          >
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-foam-100 text-ocean-600">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <h2 class="font-display text-2xl font-bold text-abyss-900">{c.poolTitle}</h2>
+              </div>
+
+              <div class="space-y-3.5 text-base leading-relaxed text-slate-600">
+                {c.poolParagraphs.map((p) => <p>{p}</p>)}
+              </div>
+
+              <div class="pt-2">
+                <a
+                  href={localePath('/agenda/', lang)}
+                  class="inline-flex items-center gap-2 text-sm font-semibold text-ocean-600 hover:text-coral-500 transition-colors"
+                >
+                  {c.poolLink}
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            data-reveal="right"
+            style="--reveal-delay: 180ms"
+            data-tilt-card="dark"
+            data-tilt-max="4.5"
+            class="rounded-3xl bg-gradient-to-br from-abyss-900 to-abyss-800 p-6 sm:p-8 text-white shadow-xl space-y-4"
+          >
+            <div class="relative z-10 space-y-4">
+              <span class="inline-block rounded-full bg-coral-500/20 border border-coral-400/35 px-3 py-1 text-xs font-semibold text-coral-300">
+                {c.dsmBadge}
+              </span>
+              <h2 class="font-display text-2xl font-bold">{c.dsmTitle}</h2>
+              <p class="text-sm sm:text-base leading-relaxed text-slate-300">
+                {c.dsmText}
+              </p>
+              <div class="pt-1">
+                <a
+                  href={SITE_META.dsmUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-coral-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-coral-400"
+                >
+                  {c.dsmCta}
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-ocean-600">
+          {c.boardEyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold tracking-tight text-abyss-900 sm:text-4xl">
+          {c.boardTitle}
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {
+          c.boardMembers.map((member, idx) => (
+            <article
+              data-reveal="scale"
+              style={`--reveal-delay: ${idx * 60}ms`}
+              data-tilt-card
+              data-tilt-max="6"
+              class="group flex flex-col items-center rounded-3xl border border-slate-200/80 bg-foam-50/60 p-6 text-center hover:border-ocean-500/40 hover:bg-white hover:shadow-2xl hover:shadow-ocean-600/12"
+            >
+              <div class="relative z-10 flex flex-col items-center">
+                <div class="relative h-32 w-32 sm:h-36 sm:w-36 overflow-hidden rounded-full border-4 border-white shadow-md ring-2 ring-ocean-500/20 transition-all duration-300 group-hover:ring-coral-500">
+                  <img
+                    src={withBase(member.photo)}
+                    alt={member.name}
+                    width="288"
+                    height="288"
+                    loading="lazy"
+                    class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <span class="mt-4 inline-block rounded-full bg-ocean-600/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ocean-600 group-hover:bg-coral-500/15 group-hover:text-coral-600 transition-colors">
+                  {member.role}
+                </span>
+                <h3 class="mt-2 font-display text-lg font-bold text-abyss-900">
+                  {member.name}
+                </h3>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

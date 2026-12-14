@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { I18N, SITE_META } from '../data/siteContent';
+import { localePath, withBase, type Locale } from '../utils/url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const ins = I18N[lang].inscription;
+---
+
+<BaseLayout title={ins.metaTitle} description={ins.metaDesc} canonicalRoute="/inscription/" lang={lang}>
+  <PageBanner
+    eyebrow={ins.eyebrow}
+    title={ins.title}
+    bannerImage="/images/banners/slide3.webp"
+    subtitle={ins.subtitle}
+  />
+
+  <section class="py-16 sm:py-24 bg-gradient-to-b from-white to-foam-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        <article
+          data-reveal="left"
+          data-tilt-card="dark"
+          data-tilt-max="3"
+          class="lg:col-span-7 relative overflow-hidden rounded-3xl bg-gradient-to-br from-abyss-950 via-abyss-900 to-abyss-800 p-6 sm:p-10 text-white shadow-2xl"
+        >
+          <div class="caustic-overlay absolute inset-0"></div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div>
+                <span class="inline-block rounded-full bg-coral-500 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                  {ins.mainBadge}
+                </span>
+                <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold">
+                  {ins.mainTitle}
+                </h2>
+              </div>
+
+              <div class="text-left sm:text-right">
+                <div class="flex items-baseline gap-1">
+                  <span class="font-display text-4xl sm:text-5xl font-extrabold text-white">
+                    220 €
+                  </span>
+                  <span class="text-sm text-slate-300">{ins.perYear}</span>
+                </div>
+                <p class="text-xs text-cyan-300 mt-0.5">{ins.fromAge}</p>
+              </div>
+            </div>
+
+            <p class="mt-6 text-sm font-semibold uppercase tracking-wider text-cyan-300">
+              {ins.includesHeading}
+            </p>
+
+            <ul class="mt-4 space-y-3.5">
+              <li class="flex items-start gap-3 text-sm sm:text-base leading-relaxed text-slate-200">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coral-500/20 text-coral-400">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span>
+                  {ins.includesLifrasBefore}
+                  <a
+                    href={SITE_META.lifrasUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-cyan-300 underline decoration-cyan-400/50 underline-offset-2 hover:text-white"
+                  >
+                    LIFRAS
+                  </a>
+                  {ins.includesLifrasAfter}
+                </span>
+              </li>
+
+              {
+                ins.includesRest.map((item) => (
+                  <li class="flex items-start gap-3 text-sm sm:text-base leading-relaxed text-slate-200">
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coral-500/20 text-coral-400">
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+              <a
+                href="#etapes-validation"
+                class="btn-shimmer inline-flex items-center gap-2 rounded-full bg-coral-500 px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-coral-500/25 transition hover:bg-coral-400"
+              >
+                {ins.ctaSteps}
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+              <a
+                href={localePath('/contact/#bapteme', lang)}
+                class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs sm:text-sm font-semibold text-white transition hover:bg-white/20"
+              >
+                {ins.ctaTryDive}
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div data-reveal style="--reveal-delay: 80ms" class="px-1">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-ocean-600">
+              {ins.otherEyebrow}
+            </p>
+            <h3 class="mt-1 font-display text-2xl font-bold text-abyss-900">
+              {ins.otherTitle}
+            </h3>
+          </div>
+
+          {
+            ins.otherFormulas.map((formula, idx) => (
+              <article
+                data-reveal="right"
+                style={`--reveal-delay: ${120 + idx * 70}ms`}
+                data-tilt-card
+                data-tilt-max="4.5"
+                class="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm hover:border-ocean-500/45 hover:shadow-xl hover:shadow-ocean-600/10"
+              >
+                <div class="relative z-10">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h4 class="font-display text-base sm:text-lg font-bold text-abyss-900">
+                      {formula.name}
+                    </h4>
+                    <span class="shrink-0 rounded-xl bg-foam-100 px-3 py-1 font-display text-lg font-extrabold text-ocean-600">
+                      {formula.price}
+                    </span>
+                  </div>
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {formula.description}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="etapes-validation" class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-coral-600">
+          {ins.stepsEyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold tracking-tight text-abyss-900 sm:text-4xl">
+          {ins.stepsHeading}
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <article
+          data-reveal
+          class="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-foam-50/70 p-6 sm:p-8"
+        >
+          <div>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-abyss-900 font-display text-base font-extrabold text-white">
+              1
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold text-abyss-900">
+              {ins.step1Title}
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+              {ins.step1Desc}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70">
+            <a
+              href={SITE_META.googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-coral-500 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-coral-500/20 transition hover:bg-coral-600"
+            >
+              {ins.step1Btn}
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <article
+          data-reveal
+          style="--reveal-delay: 90ms"
+          class="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-foam-50/70 p-6 sm:p-8"
+        >
+          <div>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-ocean-600 font-display text-base font-extrabold text-white">
+              2
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold text-abyss-900">
+              {ins.step2Title}
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+              {ins.step2Desc}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70">
+            <a
+              href={withBase('/doc/certificat.pdf')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-abyss-900/15 bg-white px-5 py-3.5 text-sm font-bold text-abyss-900 shadow-xs transition hover:border-ocean-500 hover:text-ocean-600"
+            >
+              <svg class="h-4 w-4 text-ocean-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              {ins.step2Btn}
+            </a>
+          </div>
+        </article>
+
+        <article
+          data-reveal
+          style="--reveal-delay: 180ms"
+          class="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-foam-50/70 p-6 sm:p-8"
+        >
+          <div>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-coral-500 font-display text-base font-extrabold text-white">
+              3
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold text-abyss-900">
+              {ins.step3Title}
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+              {ins.step3DescBefore}
+              <strong class="font-semibold text-abyss-900">{ins.step3DescBold}</strong>
+              {ins.step3DescAfter}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70">
+            <button
+              id="copy-iban-btn"
+              type="button"
+              data-iban={SITE_META.ibanDisplay}
+              data-copy-text={ins.copyBtn}
+              data-copied-text={ins.copiedBtn}
+              class="flex w-full items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-left transition hover:border-coral-500 cursor-pointer"
+            >
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {ins.ibanLabel}
+                </span>
+                <span class="font-mono text-sm font-bold text-abyss-900">
+                  {SITE_META.ibanDisplay}
+                </span>
+              </div>
+              <span
+                id="copy-iban-label"
+                class="rounded-lg bg-foam-100 px-2.5 py-1 text-xs font-semibold text-ocean-600"
+              >
+                {ins.copyBtn}
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div
+        data-reveal
+        class="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-foam-50 px-6 py-5 sm:flex-row"
+      >
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <span class="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ocean-600/10 text-ocean-600">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <div>
+            <h4 class="font-display text-base font-bold text-abyss-900">
+              {ins.equivTitle}
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600">{ins.equivDesc}</p>
+          </div>
+        </div>
+        <a
+          href={SITE_META.lifrasUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-abyss-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-ocean-600"
+        >
+          {ins.equivBtn}
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initIbanCopy() {
+      const btn = document.getElementById('copy-iban-btn');
+      const label = document.getElementById('copy-iban-label');
+      if (!btn || !label || btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      const copyTxt = btn.getAttribute('data-copy-text') || 'Copy';
+      const copiedTxt = btn.getAttribute('data-copied-text') || 'Copied ✓';
+
+      btn.addEventListener('click', async () => {
+        const iban = btn.getAttribute('data-iban') || '';
+        try {
+          await navigator.clipboard.writeText(iban);
+          label.textContent = copiedTxt;
+          label.classList.add('bg-emerald-100', 'text-emerald-700');
+          label.classList.remove('bg-foam-100', 'text-ocean-600');
+          setTimeout(() => {
+            label.textContent = copyTxt;
+            label.classList.remove('bg-emerald-100', 'text-emerald-700');
+            label.classList.add('bg-foam-100', 'text-ocean-600');
+          }, 2200);
+        } catch {
+          label.textContent = iban;
+        }
+      });
+    }
+    initIbanCopy();
+    document.addEventListener('astro:after-swap', initIbanCopy);
+  </script>
+</BaseLayout>

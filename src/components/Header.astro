@@ -1,12 +1,14 @@
 ---
-import { NAV_LINKS, SITE_META } from '../data/siteContent';
-import { withBase } from '../utils/url';
+import { I18N, SITE_META } from '../data/siteContent';
+import { localePath, withBase, type Locale } from '../utils/url';
 
 interface Props {
-  currentPath: string;
+  canonicalRoute: string;
+  lang: Locale;
 }
 
-const { currentPath } = Astro.props;
+const { canonicalRoute, lang } = Astro.props;
+const t = I18N[lang];
 
 function isActive(href: string, current: string): boolean {
   const normHref = href === '/' ? '/' : href.replace(/\/$/, '');
@@ -20,11 +22,11 @@ function isActive(href: string, current: string): boolean {
   class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-abyss-950/70 backdrop-blur-md border-b border-white/10"
 >
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-    <!-- Brand Logo (native crisp size 100x69 paired with modern typography) -->
+    <!-- Brand Logo -->
     <a
-      href={withBase('/')}
-      class="group flex items-center gap-3 focus:outline-none"
-      aria-label="Accueil Tsunami Diving School"
+      href={localePath('/', lang)}
+      class="group flex items-center gap-2.5 sm:gap-3 focus:outline-none"
+      aria-label="Tsunami Diving School"
     >
       <div class="overflow-hidden rounded-lg bg-white p-0.5 shadow-md shadow-black/25 transition-transform duration-300 group-hover:scale-105">
         <img
@@ -32,27 +34,27 @@ function isActive(href: string, current: string): boolean {
           alt="Logo Tsunami Diving School"
           width="100"
           height="69"
-          class="h-9 w-auto sm:h-10 object-contain"
+          class="h-8 w-auto sm:h-10 object-contain"
         />
       </div>
       <div class="flex flex-col">
-        <span class="font-display text-base font-bold tracking-wide text-white sm:text-lg leading-tight">
+        <span class="font-display text-sm font-bold tracking-wide text-white sm:text-lg leading-tight">
           TSUNAMI
         </span>
-        <span class="text-[10px] font-medium uppercase tracking-[0.18em] text-cyan-400/90 leading-tight">
-          Diving School • Bruxelles
+        <span class="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-cyan-400/90 leading-tight">
+          {t.brandSubtitle}
         </span>
       </div>
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex lg:items-center lg:gap-1" aria-label="Navigation principale">
+    <nav class="hidden lg:flex lg:items-center lg:gap-1" aria-label={t.ui.mainNav}>
       {
-        NAV_LINKS.map((item) => {
-          const active = isActive(item.href, currentPath);
+        t.nav.map((item) => {
+          const active = isActive(item.href, canonicalRoute);
           return (
             <a
-              href={withBase(item.href)}
+              href={localePath(item.href, lang)}
               aria-current={active ? 'page' : undefined}
               class:list={[
                 'relative rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200',
@@ -71,28 +73,62 @@ function isActive(href: string, current: string): boolean {
       }
     </nav>
 
-    <!-- Desktop CTA + Mobile Hamburger -->
-    <div class="flex items-center gap-2.5">
+    <!-- Language Switcher (FR / EN) + Desktop CTA + Mobile Hamburger -->
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <!-- Sleek FR | EN Toggle Pill (Visible on both Mobile & Desktop) -->
+      <div
+        class="inline-flex items-center rounded-full border border-white/15 bg-white/8 p-0.5 backdrop-blur-md"
+        role="group"
+        aria-label="Language / Langue"
+      >
+        <a
+          href={localePath(canonicalRoute, 'fr')}
+          aria-current={lang === 'fr' ? 'true' : undefined}
+          title="Version française"
+          class:list={[
+            'rounded-full px-2.5 py-1 text-[11px] font-display font-bold tracking-wider transition-all duration-200',
+            lang === 'fr'
+              ? 'bg-white text-abyss-950 shadow-sm'
+              : 'text-slate-300 hover:text-white',
+          ]}
+        >
+          FR
+        </a>
+        <a
+          href={localePath(canonicalRoute, 'en')}
+          aria-current={lang === 'en' ? 'true' : undefined}
+          title="English version"
+          class:list={[
+            'rounded-full px-2.5 py-1 text-[11px] font-display font-bold tracking-wider transition-all duration-200',
+            lang === 'en'
+              ? 'bg-white text-abyss-950 shadow-sm'
+              : 'text-slate-300 hover:text-white',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
       <a
-        href={withBase('/contact/#bapteme')}
+        href={localePath('/contact/#bapteme', lang)}
         class="hidden sm:inline-flex items-center gap-2 rounded-full bg-coral-500 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-coral-500/25 transition-all duration-200 hover:bg-coral-400 hover:-translate-y-0.5 active:translate-y-0"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-        Baptême gratuit
+        {t.ctaTryDive}
       </a>
 
       <button
         id="mobile-menu-btn"
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-white transition-colors hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-coral-500 lg:hidden"
-        aria-label="Ouvrir le menu de navigation"
+        class="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-white transition-colors hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-coral-500 lg:hidden cursor-pointer"
+        aria-label={t.ui.openMenu}
         aria-expanded="false"
         aria-controls="mobile-menu-drawer"
       >
-        <svg id="icon-menu-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg id="icon-menu-open" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M10 17h10" />
         </svg>
-        <svg id="icon-menu-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg id="icon-menu-close" class="hidden h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -100,19 +136,19 @@ function isActive(href: string, current: string): boolean {
   </div>
 </header>
 
-<!-- Fullscreen Mobile Navigation Drawer (Mobile-First Ergonomics) -->
+<!-- Fullscreen Mobile Navigation Drawer -->
 <div
   id="mobile-menu-drawer"
   class="fixed inset-0 z-40 hidden flex-col justify-between bg-abyss-950/98 backdrop-blur-2xl px-6 pt-24 pb-8 overflow-y-auto lg:hidden"
   aria-hidden="true"
 >
-  <nav class="flex flex-col gap-1.5" aria-label="Navigation mobile">
+  <nav class="flex flex-col gap-1.5" aria-label={t.ui.mobileNav}>
     {
-      NAV_LINKS.map((item, idx) => {
-        const active = isActive(item.href, currentPath);
+      t.nav.map((item, idx) => {
+        const active = isActive(item.href, canonicalRoute);
         return (
           <a
-            href={withBase(item.href)}
+            href={localePath(item.href, lang)}
             data-mobile-link
             class:list={[
               'flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-xl font-semibold transition-all',
@@ -142,18 +178,18 @@ function isActive(href: string, current: string): boolean {
         </svg>
       </span>
       <div>
-        <p class="font-semibold text-white">Entraînement Piscine</p>
-        <p class="text-slate-300">{SITE_META.poolSchedule} • Neder-Over-Heembeek</p>
+        <p class="font-semibold text-white">{t.ui.poolTraining}</p>
+        <p class="text-slate-300">{t.poolSchedule} • Neder-Over-Heembeek</p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
       <a
-        href={withBase('/contact/#bapteme')}
+        href={localePath('/contact/#bapteme', lang)}
         data-mobile-link
         class="flex items-center justify-center gap-2 rounded-xl bg-coral-500 px-4 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-coral-500/25"
       >
-        Baptême gratuit
+        {t.ctaTryDive}
       </a>
       <a
         href={SITE_META.phoneHref}

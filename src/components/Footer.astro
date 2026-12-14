@@ -1,15 +1,21 @@
 ---
-import { NAV_LINKS, SITE_META } from '../data/siteContent';
-import { withBase } from '../utils/url';
+import { I18N, SITE_META } from '../data/siteContent';
+import { localePath, withBase, type Locale } from '../utils/url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
 ---
 
 <footer class="relative bg-abyss-950 text-slate-300 overflow-hidden border-t border-white/10">
-  <!-- Subtle ocean glow accent -->
   <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-[36rem] rounded-full bg-ocean-500/15 blur-3xl"></div>
 
   <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-10 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-      <!-- Column 1: Brand & Ville de Bruxelles -->
+      <!-- Column 1: Brand & City of Brussels -->
       <div class="md:col-span-4 space-y-5">
         <div class="flex items-center gap-3">
           <div class="overflow-hidden rounded-lg bg-white p-0.5 shadow">
@@ -26,20 +32,20 @@ import { withBase } from '../utils/url';
             <p class="font-display text-lg font-bold text-white leading-tight">
               TSUNAMI DIVING SCHOOL
             </p>
-            <p class="text-xs text-cyan-400">A.S.B.L. • Affiliée LIFRAS / CMAS</p>
+            <p class="text-xs text-cyan-400">{t.ui.footerAffiliation}</p>
           </div>
         </div>
 
         <p class="text-sm leading-relaxed text-slate-400">
-          École et club de plongée sous-marine à Bruxelles. Faire de la belle et bonne plongée dans une ambiance conviviale et décontractée.
+          {t.ui.footerTagline}
         </p>
 
         <div class="inline-flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
           <div class="shrink-0 rounded-lg bg-white px-2 py-1">
             <img
               src={withBase('/images/brand/bruxelles.webp')}
-              alt="Logo Ville de Bruxelles"
-              title="Avec le soutien de la Ville de Bruxelles"
+              alt={t.ui.bxlSupport}
+              title={t.ui.bxlSupport}
               width="120"
               height="62"
               loading="lazy"
@@ -47,9 +53,9 @@ import { withBase } from '../utils/url';
             />
           </div>
           <div class="text-xs leading-snug">
-            <p class="font-semibold text-white">Avec le soutien de la Ville de Bruxelles</p>
+            <p class="font-semibold text-white">{t.ui.bxlSupport}</p>
             <p class="text-[11px] tracking-wider text-slate-400 uppercase mt-0.5">
-              Culture, Jeunesse, Sport
+              {t.ui.bxlDept}
             </p>
           </div>
         </div>
@@ -58,14 +64,14 @@ import { withBase } from '../utils/url';
       <!-- Column 2: Quick Links -->
       <div class="md:col-span-3">
         <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">
-          Navigation
+          {t.ui.footerNavTitle}
         </h3>
         <ul class="grid grid-cols-2 gap-2 sm:grid-cols-1 text-sm">
           {
-            NAV_LINKS.map((item) => (
+            t.nav.map((item) => (
               <li>
                 <a
-                  href={withBase(item.href)}
+                  href={localePath(item.href, lang)}
                   class="inline-flex items-center gap-2 text-slate-400 transition-colors hover:text-coral-400 py-0.5"
                 >
                   <span class="h-1 w-1 rounded-full bg-coral-500/70"></span>
@@ -80,10 +86,10 @@ import { withBase } from '../utils/url';
       <!-- Column 3: Contact & Clear Dual Addresses -->
       <div class="md:col-span-5 space-y-4">
         <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">
-          Nous contacter & Baptême gratuit
+          {t.ui.footerContactTitle}
         </h3>
         <p class="text-sm leading-relaxed text-slate-300">
-          Éric, le président du club, est à votre disposition pour répondre à toutes vos questions et fixer un rendez-vous pour un baptême gratuit.
+          {t.ui.footerContactDesc}
         </p>
 
         <div class="space-y-3 text-sm">
@@ -97,14 +103,14 @@ import { withBase } from '../utils/url';
               </svg>
             </span>
             <div>
-              <span class="block text-xs text-slate-400">Téléphone (Éric Le Teno)</span>
+              <span class="block text-xs text-slate-400">{t.ui.phoneLabel}</span>
               <span class="font-semibold tracking-wide">{SITE_META.phoneDisplay}</span>
             </div>
           </a>
 
           <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <a
-              href={withBase('/contact/#piscine')}
+              href={localePath('/contact/#piscine', lang)}
               class="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3 transition-colors hover:border-cyan-400/40"
             >
               <svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -112,8 +118,8 @@ import { withBase } from '../utils/url';
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
               <div class="text-xs leading-relaxed">
-                <span class="font-semibold text-white block">Piscine (Entraînements)</span>
-                <span class="text-slate-400">{SITE_META.poolAddress}</span>
+                <span class="font-semibold text-white block">{t.ui.poolBoxTitle}</span>
+                <span class="text-slate-400">{t.poolAddress}</span>
               </div>
             </a>
 
@@ -122,8 +128,8 @@ import { withBase } from '../utils/url';
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
               <div class="text-xs leading-relaxed">
-                <span class="font-semibold text-white block">Adresse du club</span>
-                <span class="text-slate-400">{SITE_META.clubAddress}</span>
+                <span class="font-semibold text-white block">{t.ui.clubBoxTitle}</span>
+                <span class="text-slate-400">{t.clubAddress}</span>
               </div>
             </div>
           </div>
@@ -134,13 +140,13 @@ import { withBase } from '../utils/url';
     <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
       <p>Copyright © {new Date().getFullYear()} Tsunami Diving School A.S.B.L.</p>
       <a
-        href={withBase('/contact/')}
+        href={localePath('/contact/', lang)}
         class="inline-flex items-center gap-1.5 text-slate-400 hover:text-coral-400 transition-colors"
       >
         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
-        Formulaire de contact
+        {t.ui.contactFormLink}
       </a>
     </div>
   </div>

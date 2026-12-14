@@ -3,33 +3,38 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { withBase } from '../utils/url';
+import { localePath, withBase, type Locale } from '../utils/url';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
-  currentPath: string;
+  canonicalRoute: string;
+  lang?: Locale;
 }
 
-const { title, description, currentPath } = Astro.props;
-const canonicalURL = new URL(withBase(currentPath), Astro.site);
+const { title, description, canonicalRoute, lang = 'fr' } = Astro.props;
+const canonicalURL = new URL(localePath(canonicalRoute, lang), Astro.site);
+const altFrURL = new URL(localePath(canonicalRoute, 'fr'), Astro.site);
+const altEnURL = new URL(localePath(canonicalRoute, 'en'), Astro.site);
 const ogImageURL = new URL(withBase('/images/hero/test14.webp'), Astro.site);
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="fr" href={altFrURL} />
+    <link rel="alternate" hreflang="en" href={altEnURL} />
     <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_BE" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'fr_BE'} />
     <meta property="og:site_name" content="Tsunami Diving School" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -47,14 +52,14 @@ const ogImageURL = new URL(withBase('/images/hero/test14.webp'), Astro.site);
     <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-white text-slate-900 antialiased selection:bg-coral-500 selection:text-white">
-    <Header currentPath={currentPath} />
+    <Header canonicalRoute={canonicalRoute} lang={lang} />
 
     <main class="flex-1">
       <slot />
     </main>
 
-    <Footer />
-    <Lightbox />
+    <Footer lang={lang} />
+    <Lightbox lang={lang} />
 
     <script>
       let cleanupPage: (() => void) | null = null;
